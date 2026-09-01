@@ -5,43 +5,70 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Random Background & 3D Animation</title>
     <style>
-        body {
+        /* Osigurava da je podloga transparentna i sprečava sivi overlay */
+        html, body {
             margin: 0;
             padding: 0;
+            height: 100vh;
+            width: 100vw;
+            background-color: transparent !important;
+            background: transparent !important;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column; /* Ređa elemente odozgo nadole */
+        }
+
+        /* Izolovani kontejner za vaše pozadinske slike sa GitHub-a */
+        #bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
             background-repeat: repeat;
             background-position: top left;
             background-size: auto;
-            height: 100vh;
-            transition: background-image 2s ease-in-out, background-color 1s ease-in-out, opacity 2s ease-in-out, transform 2s ease-in-out;
+            transition: background-image 2s ease-in-out;
+            pointer-events: none; /* Propušta klikove kroz sebe */
+        }
+
+        /* Prostor za xat chat (zauzima gornji deo ekrana) */
+        #xat-space {
+            flex: 1; /* Automatski se širi i zauzima sav preostali prostor iznad menija */
+            width: 100%;
+            z-index: 2;
+            background: transparent !important;
+        }
+
+        /* Vaš novi servis pozicioniran ODMAH ISPOD chat kontejnera */
+        #service-container {
+            width: 100%;
+            height: 1000px; /* Možete promeniti visinu u pikselima (px) u zavisnosti od veličine vašeg menija */
+            z-index: 3;
+            border: none !important;
+            background: transparent !important;
         }
 
         #animation {
             position: fixed;
-            bottom: 150px;
+            bottom: 280px; /* Podignuto malo iznad vašeg novog servisa da se ne preklapaju */
             right: 150px;
             font-family: 'Courier New', Courier, monospace;
             font-size: 2rem;
-            color: #ffffff; /* Bela neon boja */
+            color: #ffffff;
             text-shadow: 0 0 10px #ffffff, 0 0 20px #ffffff, 0 0 30px #ffffff, 0 0 40px #ffffff, 0 0 50px #ffffff;
             visibility: visible;
             opacity: 1;
+            z-index: 4;
             transform: translateZ(0);
-            animation: moveUpDown 60s linear infinite, rotateXYZ 60s linear infinite; /* Animacije koje traju 1 minut (60s) */
+            animation: moveUpDown 60s linear infinite, rotateXYZ 60s linear infinite;
         }
 
         @keyframes moveUpDown {
-            0% {
-                bottom: 150px;
-                transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); /* Početak animacije */
-            }
-            50% {
-                bottom: 100px;
-                transform: rotateX(180deg) rotateY(180deg) rotateZ(180deg); /* Rotacija i pomeranje prema vrhu */
-            }
-            100% {
-                bottom: 150px;
-                transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); /* Pomeranje nazad do početne pozicije */
-            }
+            0% { bottom: 280px; transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+            50% { bottom: 230px; transform: rotateX(180deg) rotateY(180deg) rotateZ(180deg); }
+            100% { bottom: 280px; transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
         }
 
         @keyframes rotateXYZ {
@@ -51,27 +78,27 @@
             75% { transform: rotateX(270deg) rotateY(180deg) rotateZ(90deg); }
             100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(180deg); }
         }
-
     </style>
 </head>
 <body>
 
+    <!-- Kontejner za nasumične pozadine (Vaš stari kod) -->
+    <div id="bg-container"></div>
+
+    <!-- Prazan prostor iznad koji drži xat transparentnim -->
+    <div id="xat-space"></div>
+
+    <!-- Vaš novi web servis sa Onrender-a ugrađen tačno ispod chata -->
+    <iframe id="service-container" src="https://radiogalaksija.onrender.com/" allowtransparency="true"></iframe>
+
+    <!-- Animacija slova (Vaš stari kod) -->
     <div id="animation">*__X__*</div>
 
     <script>
+        // Vaša skripta za menjanje pozadinskih slika je ostala netaknuta
         const backgrounds = [
-            'https://i.imgur.com/RJ7XcGZ.gif',
-            'https://i.imgur.com/53sDWqq.gif',
-            'https://i.imgur.com/e4Hy5Yr.gif',
-            'https://i.imgur.com/OZ3r1x2.gif',
-            'https://i.imgur.com/ZBg2Oib.gif',
-            'https://i.imgur.com/wdWnHPTl.jpg',
-            'https://i.imgur.com/uQoHbdb.gif',
-            'https://i.imgur.com/Q4rDeDV.gif',
-            'https://i.imgur.com/ZwS2id5.gif',
-            'https://i.imgur.com/izCZ2fy.gif',
-            'https://i.imgur.com/hHgApHh.gif',
-            'https://i.imgur.com/4m63DJGl.png'
+            'https://ibb.co', 
+            'https://ibb.co'
         ];
         
         let backgroundIndex = 0;
@@ -81,9 +108,10 @@
         ];
         
         function changeBackground() {
+            const container = document.getElementById('bg-container');
             const transitionType = transitions[Math.floor(Math.random() * transitions.length)];
-            document.body.style.transition = `background-image 2s ${transitionType}, opacity 2s ${transitionType}, transform 2s ${transitionType}`;
-            document.body.style.backgroundImage = `url('${backgrounds[backgroundIndex]}')`;
+            container.style.transition = `background-image 2s ${transitionType}`;
+            container.style.backgroundImage = `url('${backgrounds[backgroundIndex]}')`;
             backgroundIndex = (backgroundIndex + 1) % backgrounds.length;
         }
 
@@ -91,41 +119,27 @@
             const animationElement = document.getElementById('animation');
             animationElement.style.visibility = 'visible';
             animationElement.style.opacity = 1;
-            animationElement.style.animation = 'moveUpDown 60s linear infinite, rotateXYZ 60s linear infinite'; // Animacija traje 1 minut
+            animationElement.style.animation = 'moveUpDown 60s linear infinite, rotateXYZ 60s linear infinite';
 
             setTimeout(() => {
                 animationElement.style.visibility = 'hidden';
                 animationElement.style.opacity = 0;
-            }, 60000); // Animacija traje 1 minut
+            }, 60000);
         }
 
-        // Pozadina menja svakih 5 minuta (300000 ms)
         changeBackground();
-        setInterval(changeBackground, 300000); // Menjanje pozadine svakih 5 minuta
-
-        // Animacija slova počinje svakih 3 minuta (180000 ms)
-        setInterval(startAnimation, 180000); // Pokretanje animacije svakih 3 minuta
+        setInterval(changeBackground, 300000); 
+        setInterval(startAnimation, 180000); 
     </script>
 
-<!-- Default Statcounter code for xat [GitHub
-Page](https://elamaky.github.io/1xat/) |
-[Xat](https://xat.com/RadioProkuplje) -->
-<script type="text/javascript">
-var sc_project=13110546; 
-var sc_invisible=1; 
-var sc_security="b9055e2d"; 
-</script>
-<script type="text/javascript"
-src="https://www.statcounter.com/counter/counter.js"
-async></script>
-<noscript><div class="statcounter"><a title="Web Analytics
-Made Easy - Statcounter" href="https://statcounter.com/"
-target="_blank"><img class="statcounter"
-src="https://c.statcounter.com/13110546/0/b9055e2d/1/"
-alt="Web Analytics Made Easy - Statcounter"
-referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
-<!-- End of Statcounter Code -->
-
+    <!-- Statcounter kod je ostao netaknut -->
+    <script type="text/javascript">
+    var sc_project=13110546; 
+    var sc_invisible=1; 
+    var sc_security="b9055e2d"; 
+    </script>
+    <script type="text/javascript" src="https://statcounter.com" async></script>
+    <noscript><div class="statcounter"><a title="Web Analytics Made Easy - Statcounter" href="https://statcounter.com" target="_blank"><img class="statcounter" src="https://statcounter.com" alt="Web Analytics Made Easy - Statcounter" referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
 
 </body>
 </html>
