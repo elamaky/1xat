@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Random Background & 3D Animation</title>
+    <title>Random Background & Service</title>
     <style>
         /* Osigurava da je podloga transparentna i sprečava sivi overlay */
         html, body {
@@ -14,11 +14,9 @@
             background-color: transparent !important;
             background: transparent !important;
             overflow: hidden;
-            display: flex;
-            flex-direction: column; /* Ređa elemente odozgo nadole */
         }
 
-        /* Izolovani kontejner za vaše pozadinske slike sa GitHub-a */
+        /* Izolovani kontejner za vaše pozadinske slike sa GitHub-a (Stari kod) */
         #bg-container {
             position: fixed;
             top: 0;
@@ -33,50 +31,16 @@
             pointer-events: none; /* Propušta klikove kroz sebe */
         }
 
-        /* Prostor za xat chat (zauzima gornji deo ekrana) */
-        #xat-space {
-            flex: 1; /* Automatski se širi i zauzima sav preostali prostor iznad menija */
-            width: 100%;
-            z-index: 2;
-            background: transparent !important;
-        }
-
-        /* Vaš novi servis pozicioniran ODMAH ISPOD chat kontejnera */
+        /* Vaš novi servis pozicioniran tačno na 800px od vrha i 100% širine */
         #service-container {
-            width: 100%;
-            height: 1000px; /* Možete promeniti visinu u pikselima (px) u zavisnosti od veličine vašeg menija */
+            position: absolute;
+            top: 800px; /* Početak pozicioniranja od vrha */
+            left: 0;
+            width: 100%; /* Širina je podešena na 100% */
+            height: calc(100vh - 800px); /* Zauzima sav preostali prostor do dna ekrana */
             z-index: 3;
             border: none !important;
             background: transparent !important;
-        }
-
-        #animation {
-            position: fixed;
-            bottom: 280px; /* Podignuto malo iznad vašeg novog servisa da se ne preklapaju */
-            right: 150px;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 2rem;
-            color: #ffffff;
-            text-shadow: 0 0 10px #ffffff, 0 0 20px #ffffff, 0 0 30px #ffffff, 0 0 40px #ffffff, 0 0 50px #ffffff;
-            visibility: visible;
-            opacity: 1;
-            z-index: 4;
-            transform: translateZ(0);
-            animation: moveUpDown 60s linear infinite, rotateXYZ 60s linear infinite;
-        }
-
-        @keyframes moveUpDown {
-            0% { bottom: 280px; transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
-            50% { bottom: 230px; transform: rotateX(180deg) rotateY(180deg) rotateZ(180deg); }
-            100% { bottom: 280px; transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
-        }
-
-        @keyframes rotateXYZ {
-            0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
-            25% { transform: rotateX(90deg) rotateY(0deg) rotateZ(0deg); }
-            50% { transform: rotateX(180deg) rotateY(90deg) rotateZ(0deg); }
-            75% { transform: rotateX(270deg) rotateY(180deg) rotateZ(90deg); }
-            100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(180deg); }
         }
     </style>
 </head>
@@ -85,14 +49,8 @@
     <!-- Kontejner za nasumične pozadine (Vaš stari kod) -->
     <div id="bg-container"></div>
 
-    <!-- Prazan prostor iznad koji drži xat transparentnim -->
-    <div id="xat-space"></div>
-
-    <!-- Vaš novi web servis sa Onrender-a ugrađen tačno ispod chata -->
-    <iframe id="service-container" src="https://radiogalaksija.onrender.com/" allowtransparency="true"></iframe>
-
-    <!-- Animacija slova (Vaš stari kod) -->
-    <div id="animation">*__X__*</div>
+    <!-- Vaš novi web servis sa Onrender-a ugrađen prema vašim dimenzijama -->
+    <iframe id="service-container" src="https://onrender.com" allowtransparency="true"></iframe>
 
     <script>
         // Vaša skripta za menjanje pozadinskih slika je ostala netaknuta
@@ -115,21 +73,8 @@
             backgroundIndex = (backgroundIndex + 1) % backgrounds.length;
         }
 
-        function startAnimation() {
-            const animationElement = document.getElementById('animation');
-            animationElement.style.visibility = 'visible';
-            animationElement.style.opacity = 1;
-            animationElement.style.animation = 'moveUpDown 60s linear infinite, rotateXYZ 60s linear infinite';
-
-            setTimeout(() => {
-                animationElement.style.visibility = 'hidden';
-                animationElement.style.opacity = 0;
-            }, 60000);
-        }
-
         changeBackground();
-        setInterval(changeBackground, 300000); 
-        setInterval(startAnimation, 180000); 
+        setInterval(changeBackground, 300000); // Menjanje pozadine na svakih 5 minuta
     </script>
 
     <!-- Statcounter kod je ostao netaknut -->
