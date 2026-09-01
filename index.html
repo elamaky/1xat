@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Random Background & Service</title>
+    <title>Radio Galaksija Service</title>
     <style>
         /* Osigurava da je podloga transparentna i sprečava sivi overlay */
         html, body {
@@ -16,22 +16,7 @@
             overflow: hidden;
         }
 
-        /* Izolovani kontejner za vaše pozadinske slike sa GitHub-a (Stari kod) */
-        #bg-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            background-repeat: repeat;
-            background-position: top left;
-            background-size: auto;
-            transition: background-image 2s ease-in-out;
-            pointer-events: none; /* Propušta klikove kroz sebe */
-        }
-
-        /* Vaš novi servis pozicioniran tačno na 800px od vrha i 100% širine */
+        /* VAŠ HTML SERVIS: Pozicioniran tačno na 800px od vrha i 100% širine */
         #service-container {
             position: absolute;
             top: 800px; /* Početak pozicioniranja od vrha */
@@ -46,45 +31,23 @@
 </head>
 <body>
 
-    <!-- Kontejner za nasumične pozadine (Vaš stari kod) -->
-    <div id="bg-container"></div>
-
     <!-- Vaš novi web servis sa Onrender-a ugrađen prema vašim dimenzijama -->
-    <iframe id="service-container" src="https://radiogalaksija.onrender.com" allowtransparency="true"></iframe>
+    <iframe id="service-container" src="https://onrender.com" allowtransparency="true"></iframe>
 
-    <script>
-        // Vaša skripta za menjanje pozadinskih slika je ostala netaknuta
-        const backgrounds = [
-            'https://ibb.co', 
-            'https://ibb.co'
-        ];
-        
-        let backgroundIndex = 0;
-        const transitions = [
-            'ease-in-out', 'linear', 'ease', 'cubic-bezier(0.25, 1, 0.5, 1)', 'ease-in', 'ease-out',
-            'ease-in-out-cubic', 'ease-in-out-quint', 'step-start', 'step-end', 'initial', 'inherit'
-        ];
-        
-        function changeBackground() {
-            const container = document.getElementById('bg-container');
-            const transitionType = transitions[Math.floor(Math.random() * transitions.length)];
-            container.style.transition = `background-image 2s ${transitionType}`;
-            container.style.backgroundImage = `url('${backgrounds[backgroundIndex]}')`;
-            backgroundIndex = (backgroundIndex + 1) % backgrounds.length;
-        }
-
-        changeBackground();
-        setInterval(changeBackground, 300000); // Menjanje pozadine na svakih 5 minuta
-    </script>
-
-    <!-- Statcounter kod je ostao netaknut -->
+    <!-- POPRAVLJENO: Zvanični Statcounter kod sa ispravnim putanjama do skripte -->
     <script type="text/javascript">
     var sc_project=13110546; 
     var sc_invisible=1; 
     var sc_security="b9055e2d"; 
     </script>
     <script type="text/javascript" src="https://statcounter.com" async></script>
-    <noscript><div class="statcounter"><a title="Web Analytics Made Easy - Statcounter" href="https://statcounter.com" target="_blank"><img class="statcounter" src="https://statcounter.com" alt="Web Analytics Made Easy - Statcounter" referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+    <noscript>
+        <div class="statcounter">
+            <a title="Web Analytics Made Easy - Statcounter" href="https://statcounter.com" target="_blank">
+                <img class="statcounter" src="https://statcounter.com" alt="Web Analytics Made Easy - Statcounter" referrerPolicy="no-referrer-when-downgrade">
+            </a>
+        </div>
+    </noscript>
 
 </body>
 </html>
