@@ -3,142 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Random Background & 3D Animation</title>
+    <title>Radio Prokuplje</title>
     <style>
-        /* Osigurava da je podloga transparentna i sprečava sivi overlay */
         html, body {
             margin: 0;
             padding: 0;
-            height: 100vh;
-            width: 100vw;
-            background-color: transparent !important;
-            background: transparent !important;
+            width: 100%;
+            height: 100%;
             overflow: hidden;
-            display: flex;
-            flex-direction: column; /* Ređa elemente odozgo nadole */
+            background: transparent !important;
         }
 
-        /* Izolovani kontejner za vaše pozadinske slike sa GitHub-a */
-        #bg-container {
+        /* Vaš servis preko cele pozadine */
+        #service-container {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
+            border: none;
+            background: transparent;
             z-index: 1;
-            background-repeat: repeat;
-            background-position: top left;
-            background-size: auto;
-            transition: background-image 2s ease-in-out;
-            pointer-events: none; /* Propušta klikove kroz sebe */
         }
 
-        /* Prostor za xat chat (zauzima gornji deo ekrana) */
-        #xat-space {
-            flex: 1; /* Automatski se širi i zauzima sav preostali prostor iznad menija */
-            width: 100%;
-            z-index: 2;
-            background: transparent !important;
-        }
-
-        /* Vaš novi servis pozicioniran ODMAH ISPOD chat kontejnera */
-        #service-container {
-            width: 100%;
-            height: 1000px; /* Možete promeniti visinu u pikselima (px) u zavisnosti od veličine vašeg menija */
+        /* Dugme za slučaj da automatsko preusmerenje bude blokirano */
+        #open-link {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
             z-index: 3;
-            border: none !important;
-            background: transparent !important;
+            padding: 10px 18px;
+            border-radius: 20px;
+            background: #c0392b;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            text-decoration: none;
         }
 
         #animation {
             position: fixed;
-            bottom: 280px; /* Podignuto malo iznad vašeg novog servisa da se ne preklapaju */
+            bottom: 280px;
             right: 150px;
             font-family: 'Courier New', Courier, monospace;
             font-size: 2rem;
             color: #ffffff;
-            text-shadow: 0 0 10px #ffffff, 0 0 20px #ffffff, 0 0 30px #ffffff, 0 0 40px #ffffff, 0 0 50px #ffffff;
-            visibility: visible;
-            opacity: 1;
-            z-index: 4;
-            transform: translateZ(0);
-            animation: moveUpDown 60s linear infinite, rotateXYZ 60s linear infinite;
+            text-shadow: 0 0 10px #ffffff, 0 0 20px #ffffff, 0 0 40px #ffffff;
+            z-index: 2;
+            pointer-events: none;
+            animation: spin 60s linear infinite;
         }
 
-        @keyframes moveUpDown {
-            0% { bottom: 280px; transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
-            50% { bottom: 230px; transform: rotateX(180deg) rotateY(180deg) rotateZ(180deg); }
+        @keyframes spin {
+            0%   { bottom: 280px; transform: rotateX(0deg)   rotateY(0deg)   rotateZ(0deg); }
+            50%  { bottom: 230px; transform: rotateX(180deg) rotateY(90deg)  rotateZ(90deg); }
             100% { bottom: 280px; transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
-        }
-
-        @keyframes rotateXYZ {
-            0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
-            25% { transform: rotateX(90deg) rotateY(0deg) rotateZ(0deg); }
-            50% { transform: rotateX(180deg) rotateY(90deg) rotateZ(0deg); }
-            75% { transform: rotateX(270deg) rotateY(180deg) rotateZ(90deg); }
-            100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(180deg); }
         }
     </style>
 </head>
 <body>
 
-    <!-- Kontejner za nasumične pozadine (Vaš stari kod) -->
-    <div id="bg-container"></div>
+    <iframe id="service-container" src="https://radioprokupljecarina.onrender.com/" allow="autoplay" allowtransparency="true"></iframe>
 
-    <!-- Prazan prostor iznad koji drži xat transparentnim -->
-    <div id="xat-space"></div>
+    <a id="open-link" href="https://radioprokupljecarina.onrender.com/" target="_top">Otvori Radio Prokuplje</a>
 
-    <!-- Vaš novi web servis sa Onrender-a ugrađen tačno ispod chata -->
-   <iframe id="service-container" src="https://radioprokupljecarina.onrender.com/" allowtransparency="true"></iframe>
-    <!-- Animacija slova (Vaš stari kod) -->
     <div id="animation">*__X__*</div>
 
     <script>
-        // Vaša skripta za menjanje pozadinskih slika je ostala netaknuta
-        const backgrounds = [
-            'https://ibb.co', 
-            'https://ibb.co'
-        ];
-        
-        let backgroundIndex = 0;
-        const transitions = [
-            'ease-in-out', 'linear', 'ease', 'cubic-bezier(0.25, 1, 0.5, 1)', 'ease-in', 'ease-out',
-            'ease-in-out-cubic', 'ease-in-out-quint', 'step-start', 'step-end', 'initial', 'inherit'
-        ];
-        
-        function changeBackground() {
-            const container = document.getElementById('bg-container');
-            const transitionType = transitions[Math.floor(Math.random() * transitions.length)];
-            container.style.transition = `background-image 2s ${transitionType}`;
-            container.style.backgroundImage = `url('${backgrounds[backgroundIndex]}')`;
-            backgroundIndex = (backgroundIndex + 1) % backgrounds.length;
+        // Pokušaj preusmerenja cele stranice. Ako je blokirano, pozadina ostaje.
+        try {
+            window.top.location.href = 'https://radioprokupljecarina.onrender.com/';
+        } catch (e) {
+            console.log('Preusmerenje nije dozvoljeno.');
         }
-
-        function startAnimation() {
-            const animationElement = document.getElementById('animation');
-            animationElement.style.visibility = 'visible';
-            animationElement.style.opacity = 1;
-            animationElement.style.animation = 'moveUpDown 60s linear infinite, rotateXYZ 60s linear infinite';
-
-            setTimeout(() => {
-                animationElement.style.visibility = 'hidden';
-                animationElement.style.opacity = 0;
-            }, 60000);
-        }
-
-        changeBackground();
-        setInterval(changeBackground, 300000); 
-        setInterval(startAnimation, 180000); 
     </script>
 
-    <!-- Statcounter kod je ostao netaknut -->
-    <script type="text/javascript">
-    var sc_project=13110546; 
-    var sc_invisible=1; 
-    var sc_security="b9055e2d"; 
+    <!-- Statcounter -->
+    <script>
+        var sc_project = 13110546;
+        var sc_invisible = 1;
+        var sc_security = "b9055e2d";
     </script>
-    <script type="text/javascript" src="https://statcounter.com" async></script>
-    <noscript><div class="statcounter"><a title="Web Analytics Made Easy - Statcounter" href="https://statcounter.com" target="_blank"><img class="statcounter" src="https://statcounter.com" alt="Web Analytics Made Easy - Statcounter" referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+    <script src="https://www.statcounter.com/counter/counter.js" async></script>
 
 </body>
 </html>
