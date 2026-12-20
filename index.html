@@ -26,6 +26,17 @@
             z-index: 1;
         }
 
+        /* Cela pozadina je link: klik na bilo koji vidljiv deo vodi na sajt */
+        #click-all {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            cursor: pointer;
+        }
+
         /* Dugme za slučaj da automatsko preusmerenje bude blokirano */
         #open-link {
             position: fixed;
@@ -39,34 +50,15 @@
             font-family: Arial, sans-serif;
             text-decoration: none;
         }
-
-        #animation {
-            position: fixed;
-            bottom: 280px;
-            right: 150px;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 2rem;
-            color: #ffffff;
-            text-shadow: 0 0 10px #ffffff, 0 0 20px #ffffff, 0 0 40px #ffffff;
-            z-index: 2;
-            pointer-events: none;
-            animation: spin 60s linear infinite;
-        }
-
-        @keyframes spin {
-            0%   { bottom: 280px; transform: rotateX(0deg)   rotateY(0deg)   rotateZ(0deg); }
-            50%  { bottom: 230px; transform: rotateX(180deg) rotateY(90deg)  rotateZ(90deg); }
-            100% { bottom: 280px; transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
-        }
     </style>
 </head>
 <body>
 
     <iframe id="service-container" src="https://radioprokupljecarina.onrender.com/" allow="autoplay" allowtransparency="true"></iframe>
 
-    <a id="open-link" href="https://radioprokupljecarina.onrender.com/" target="_top">Otvori Radio Prokuplje</a>
+    <a id="click-all" href="https://radioprokupljecarina.onrender.com/" target="_top" aria-label="Otvori Radio Prokuplje"></a>
 
-    <div id="animation">*__X__*</div>
+    <a id="open-link" href="https://radioprokupljecarina.onrender.com/" target="_top">Otvori Radio Prokuplje</a>
 
     <script>
         // Pokušaj preusmerenja cele stranice. Ako je blokirano, pozadina ostaje.
